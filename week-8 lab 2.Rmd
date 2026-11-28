@@ -1,0 +1,61 @@
+---
+title: "Untitled"
+output: pdf_document
+date: "`r Sys.Date()`"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+
+Example:
+# Example 1: Scatter Plot
+```{r}
+library(ggplot2)
+
+# Load the Iris dataset
+data(iris)
+
+# Create a scatter plot
+ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
+  geom_point(size = 2) +
+  labs(title = "Scatter Plot", x = "X-axis", y = "Y-axis") +
+  theme_bw()
+```
+
+# Example 2: Bar Plot
+```{r}
+ggplot(iris, aes(x = Species, y = Sepal.Length)) +
+  geom_bar(stat = "identity") +
+  labs(title = "Bar Plot", x = "Species", y = "Sepal Length") +
+  theme_bw()
+```
+# Example 3: Line Plot
+```{r}
+ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length)) +
+  geom_line() +
+  labs(title = "Line Plot", x = "X-axis", y = "Y-axis") +
+  theme_bw()
+
+```
